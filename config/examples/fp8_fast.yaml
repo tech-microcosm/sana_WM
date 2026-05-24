@@ -1,0 +1,29 @@
+# SANA-WM — FP8 fast inference for rapid prototyping
+prompt: "A drone flies over a dense forest canopy at sunset, casting long shadows."
+
+video:
+  width: 1024
+  height: 576
+  duration_seconds: 3.0
+  fps: 24
+
+model:
+  variant: sana_video_1.6b_distilled
+  precision: fp8
+  backend: sana_native
+  repo_id: "Efficient-Large-Model/Sana_1600M_1024px_BF16_diffusers"
+
+sampling:
+  seed: 7
+  num_inference_steps: 12
+  guidance_scale: 4.0
+  flow_shift: 5.0
+
+output:
+  local_dir: outputs
+  sync_after_inference: true
+
+tags:
+  - fp8
+  - fast
+  - prototyping

@@ -1,0 +1,42 @@
+# SANA-WM — Short 10-second mansion exploration
+# Quick test for SANA-WM before full minute generation
+
+prompt: "Cinematic first-person view walking through a grand mansion entrance with elegant chandelier and marble staircase."
+
+video:
+  width: 1280
+  height: 704
+  num_frames: 161  # 10 seconds @ 16fps
+  fps: 16
+  input_image: inputs/mansion.png
+  
+  # Simple forward motion with slight pan
+  camera_trajectory:
+    action_string: "w-100,wd-40,none-21"
+    # w-100: Move forward 6.25s
+    # wd-40: Move forward-right 2.5s  
+    # none-21: Static 1.25s
+    translation_speed: 0.05
+    rotation_speed_deg: 1.2
+
+model:
+  variant: sana_wm_2.6b
+  precision: bf16
+  backend: sana_native
+  repo_id: "Efficient-Large-Model/SANA-WM_bidirectional"
+
+sampling:
+  seed: 42
+  num_inference_steps: 60
+  guidance_scale: 5.0
+
+output:
+  local_dir: outputs
+  sync_after_inference: true
+
+tags:
+  - sana-wm
+  - test
+  - 10-second
+
+notes: "Short 10s test for SANA-WM. Expected generation time: ~10-15 seconds on RTX 5090."

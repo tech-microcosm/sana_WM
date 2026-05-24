@@ -1,0 +1,50 @@
+# SANA-WM — Simple 60-second mansion walk-through with action string
+# Uses WASD+IJKL camera control (no .npy file needed)
+
+prompt: "First-person walk through a luxurious mansion with grand entrance, elegant staircase, crystal chandelier, marble floors, and opulent furnishings. Cinematic lighting, photorealistic, 4K quality."
+
+video:
+  # SANA-WM uses fixed resolution: 704x1280 (auto-resized from input)
+  width: 1280
+  height: 704
+  num_frames: 961  # 60 seconds @ 16fps
+  fps: 16
+  input_image: inputs/mansion.png
+  
+  # Camera trajectory via action string
+  # Format: <keys>-<frames>, joined by commas
+  # w/a/s/d = forward/left/backward/right
+  # i/j/k/l = pitch up/yaw left/pitch down/yaw right
+  camera_trajectory:
+    action_string: "w-160,wd-80,d-80,ds-80,s-80,sa-80,a-80,aw-80,w-160,i-80,none-40"
+    # Translation: w-160 (forward 10s), wd-80 (forward-right 5s), d-80 (right 5s), 
+    #              ds-80 (right-back 5s), s-80 (back 5s), sa-80 (back-left 5s),
+    #              a-80 (left 5s), aw-80 (left-forward 5s), w-160 (forward 10s),
+    #              i-80 (look up 5s), none-40 (static 2.5s)
+    translation_speed: 0.05
+    rotation_speed_deg: 1.2
+
+model:
+  variant: sana_wm_2.6b
+  precision: bf16
+  backend: sana_native
+  repo_id: "Efficient-Large-Model/SANA-WM_bidirectional"
+
+sampling:
+  seed: 42
+  num_inference_steps: 60
+  guidance_scale: 5.0
+  flow_shift: 5.0
+
+output:
+  local_dir: outputs
+  sync_after_inference: true
+
+tags:
+  - sana-wm
+  - world-model
+  - 1-minute
+  - egocentric
+  - mansion
+
+notes: "60-second egocentric mansion walk-through using action-string camera control."

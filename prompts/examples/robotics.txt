@@ -1,0 +1,9 @@
+# Robotics / synthetic data prompts
+A humanoid robot arm carefully picks up a red cube from a wooden table in a bright laboratory.
+A quadruped robot walks across uneven rocky terrain under overcast skies.
+A robotic gripper sorts coloured blocks into matching bins on a conveyor belt.
+Two robotic arms cooperate to lift a heavy steel plate in a factory setting.
+A small wheeled robot navigates a cluttered living room, avoiding furniture and toys.
+A drone hovers above a construction site and scans the ground with a laser sensor.
+A surgical robot sutures a synthetic skin patch under a magnifying lamp.
+An underwater ROV inspects a coral reef, illuminating crevices with its spotlight.
